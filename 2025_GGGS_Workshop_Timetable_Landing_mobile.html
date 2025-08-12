@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2025 KAIST GGS Workshop – Timetable</title>
+  <meta name="description" content="Timetable & program access for the 2025 KAIST Green Growth & Sustainability Workshop." />
+  <style>
+    :root {
+      --overlay: rgba(10, 22, 16, 0.24);
+      --panel: rgba(12, 24, 32, 0.78);
+      --text: #f2f7fb;
+      --muted: #d0d9e8;
+      --line: rgba(255,255,255,0.16);
+      --btn: #ffd24d;
+      --btnText: #161616;
+      --btnHover: #ffcc33;
+      --header: rgba(255,255,255,0.24);
+      --brand: #f6fbff;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol", sans-serif;
+      background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    /* Disable fixed attachment on mobile to avoid jank */
+    @media (max-width: 768px) {
+      body { background-attachment: scroll; }
+    }
+    /* Top header bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: var(--header);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: .2px;
+      color: var(--brand);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 20px auto 80px; /* extra bottom space for mobile CTA */
+      padding: 0 16px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.32);
+      padding: 24px;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    p { margin: 10px 0; line-height: 1.75; font-size: 16px; color: var(--muted); }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    /* Top-centered CTA (desktop/tablet) */
+    .cta-top { display: grid; place-items: center; margin-bottom: 12px; }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background: var(--btn);
+      color: var(--btnText);
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.35);
+      transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 16px 40px rgba(0,0,0,0.40); }
+    .location { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+    .location strong { color: #eaf6ff; }
+    .poster-card { padding: 0; overflow: hidden; }
+    .poster { display: block; width: 100%; height: auto; border-radius: 16px; }
+    /* Mobile-first tweaks */
+    @media (max-width: 980px) {
+      .wrap { grid-template-columns: 1fr; gap: 14px; }
+      .topbar-inner { padding: 14px 16px; }
+      .brand { font-size: 18px; }
+      .card { padding: 18px; }
+      p { font-size: 15px; line-height: 1.7; }
+    }
+    /* Sticky bottom CTA for mobile */
+    .mobile-cta {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      padding: env(safe-area-inset-bottom);
+      z-index: 60;
+      display: none;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(20, 28, 36, 0.55);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid var(--line);
+    }
+    .mobile-cta .btn-primary {
+      margin: 10px 16px 12px;
+      width: min(540px, 92%);
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 17px;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.45);
+    }
+    @media (max-width: 768px) {
+      .cta-top { display: none; }      /* hide top CTA on small screens */
+      .mobile-cta { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">2025 KAIST Green Growth & Sustainability Workshop</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main class="card">
+      <!-- CTA (desktop/tablet) -->
+      <div class="cta-top">
+        <a class="btn-primary" href="https://docs.google.com/spreadsheets/d/1mU3ZGGWNi9d_GxORhaRLKebM0PnLBF3bbtEj9mtpV0E/edit?gid=259445594#gid=259445594" target="_blank" rel="noopener">👉 Open Time-table</a>
+      </div>
+
+      <!-- Welcome & workshop intro (with bold+italic title) -->
+      <p><strong><em>Welcome to the 2025 KAIST Green Growth and Sustainability Workshop.</em></strong></p>
+
+      <p>This workshop serves as a platform for KAIST students to present their research outcomes related to green growth and sustainability, as well as a forum for individuals sharing common interests in climate change and sustainability to exchange ideas and foster meaningful connections.</p>
+
+      <p>It is our hope that today’s gathering will deepen our understanding of climate change, enhance our collective awareness of sustainable green growth, and provide a valuable opportunity to explore constructive pathways forward.</p>
+
+      <!-- Divider and timetable/notice/location -->
+      <hr class="divider" />
+      <p>Please refer to the detailed timetable for the 2025 KAIST Green Growth and Sustainability Workshop.</p>
+      <p>Session and program times are approximate and may be subject to minor adjustments based on the progress of each session and the overall program flow.</p>
+
+      <div class="location">
+        <strong>Location</strong><br />
+        [SESSION A]: KAIST Moonji Campus, Conference Hall A (#103)<br />
+        [SESSION B]: KAIST Moonji Campus, Conference Hall B (#104)
+      </div>
+    </main>
+
+    <aside class="card poster-card">
+      <img class="poster" src="250630_GGGS_워크샵포스터_v3_웹용.jpg" alt="Workshop Poster" loading="lazy" />
+    </aside>
+  </div>
+
+  <!-- Sticky mobile CTA (only visible on small screens) -->
+  <div class="mobile-cta">
+    <a class="btn-primary" href="https://docs.google.com/spreadsheets/d/1mU3ZGGWNi9d_GxORhaRLKebM0PnLBF3bbtEj9mtpV0E/edit?gid=259445594#gid=259445594" target="_blank" rel="noopener">👉 Open Time-table</a>
+  </div>
+</body>
+</html>
